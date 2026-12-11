@@ -74,11 +74,15 @@ const SHADOW = '0 16.5px 36px rgba(0, 0, 0, 0.08), 0 26.4px 55.9px rgba(0, 0, 0,
 ```
 
 - **Physics**: Rim pulls backdrop pixels toward the card center by `6.5%` of the viewport (`× refraction`), falling off as $(1 - d / (0.7 \times \text{half}))^{12}$. Center stays sharp and flat; only the perimeter bends.
-- **Chroma & Frost**: `3px` blur over the bent image, `1.5×` color saturation boost so vivid colors glow softly behind the `85%` white (light) or `62%` `#282828` (dark) tint.
+- **Warning on Photography**: Because `LIGHT_TINT = 0.85` and `DARK.tint = 0.62`, bare `<GlassCard />` looks opaque and milky over photos or dark hero backdrops. Use `CRYSTAL_CARD_OPTICS` (`presets.ts`) for floating hero badges/cards.
 
-### Mode B: `bendMode: 'bezel'` (Glisse Bevel Lens)
-- Light bends straight inward from the rim as through a rounded physical bezel (`bendDepth`: bezel width as a fraction of half the shorter side, default `0.3` capped at `36px`; `1.0` = full dome lens).
-- Features directional `rimShine` (`1.22px` wide specular line lit from upper-left with lower-right echo, `pow(1.5)` falloff) and chromatic `dispersion` (`~0.6`) splitting RGB channels at high incidence angles.
+### Mode B: `bendMode: 'bezel'` (`CRYSTAL_*_OPTICS` Presets for Hero / Photo Overlays)
+Defined in `components/liquid-glass/presets.ts` (`CRYSTAL_PILL_OPTICS`, `CRYSTAL_TRACK_OPTICS`, `CRYSTAL_BUTTON_OPTICS`, `CRYSTAL_CARD_OPTICS`):
+- Light bends straight inward from the rim as through a rounded physical bezel (`bendDepth`: bezel width as a fraction of half the shorter side; `0.85–0.92` for pills/orbs, `0.42–0.48` for capsules/badges).
+- Features strong refraction (`2.2–2.8`), subtle center zoom (`1.05–1.18`), directional `rimShine` (`0.85–1.0`), chromatic `dispersion` (`0.55–0.85`), and high chroma (`saturation: 1.55–1.75`).
+- **Critical `darkGlass` Auto-Detection Trap**: `glass-layer.tsx` computes luminance of `host.parentElement` (`surfaceColorOf`) and activates `darkGlass = true` inside dark containers (such as `#202b22` hero stages). Without explicit `optics.dark.tint` (`0.10–0.18`), the dark-mode branch silently overrides your low `tint` prop with `0.62` or `0.48`, turning glass muddy. All `CRYSTAL_*_OPTICS` presets lock `dark.tint` to `0.10–0.18`.
+- **Clean Multi-Layer Sampling (`backdrop` + `except`)**: Always pass `backdrop="<stage-selector>"` and `except="<controls-wrapper>"` on floating hero glass so sibling WebGL2 canvases never double-sample or blur one another, plus `live` when underlying media crossfades or animates.
+- **Permanently-Transparent Segmented Control (`GlassSegmentedControl`)**: Pairs a `CRYSTAL_TRACK_OPTICS` outer capsule with a `CRYSTAL_PILL_OPTICS` spring-gliding active pill (`omega: 15, zeta: 0.68`) and velocity-coupled droplet stretch (`glass-segmented-control.tsx`), avoiding opaque resting `[data-glass-highlight]` stickers.
 
 ### Mode C: `bendMode: 'edge'` (Default Interactive Control)
 - Bends along the bevel contour with pointer-reactive `cursorLight`, Fresnel glow, warm bottom caustic (`vec3(1.0, 0.92, 0.86)`), and `mirror` sampling of adjacent colorful elements.

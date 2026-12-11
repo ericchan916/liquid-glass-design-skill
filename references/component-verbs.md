@@ -10,7 +10,7 @@ Every component owns a distinct kinetic or optical verb—never mix or overlap r
 | :--- | :--- | :--- | :--- |
 | **Press** | `GlassButton` | Clear or tinted glass; swells under pointer, bends page behind it. | `@ui-sdk/core`, `@ui-sdk/react` |
 | **Merge** | `GlassActionButton` | Async CTA whose trailing arrow floats as a droplet and melts in when pressed (max 1 per screen). | — |
-| **Travel** | `GlassTabs` | Segmented control whose active lens glides across options, magnifying letters beneath. | `@ui-sdk/core`, `@ui-sdk/react` |
+| **Travel** | `GlassTabs` / `GlassSegmentedControl` | `GlassSegmentedControl` keeps both capsule track and gliding active pill permanently crystal-clear over photography; `GlassTabs` suits light docs. | `@ui-sdk/*` (`GlassTabs`), zero deps (`GlassSegmentedControl`) |
 | **Flow** | `GlassBadge` | Compact pill (one short word) whose text flows through the refracting rim. | — |
 | **Drag** | `GlassSlideToConfirm` | Tactile track with spring-back glass thumb for irreversible confirmation. | — |
 | **Hold** | `GlassCard` | Calm frosted radial-bend container for small widgets over motion/color. | — |
@@ -43,7 +43,8 @@ Every component owns a distinct kinetic or optical verb—never mix or overlap r
 
 ## 3. Pre-Ship QA Checklist
 
-- [ ] No `clear` glass sits over an empty monochrome panel (switch to `material="tinted"` or add backdrop color/imagery).
+- [ ] No bare `clear` `GlassCard` (`tint: 0.85`) sits over hero photography or empty monochrome panels (use `CRYSTAL_CARD_OPTICS` over photos, or `material="tinted"` over flat panels).
+- [ ] Hero segmented bars use `<GlassSegmentedControl />` (never opaque `[data-glass-highlight]` stickers), and dark-parent overlays define explicit `optics.dark.tint` (`0.10–0.18`) + `backdrop`/`except`/`live`.
 - [ ] `GlassCard` is never used for long forms, multi-paragraph prose, or outer page layout.
 - [ ] `live={true}` is enabled *only* where content actively animates behind the card.
 - [ ] Tailwind v4 `@custom-variant dark` matches `[data-theme=dark]` if using `data-theme` switching.

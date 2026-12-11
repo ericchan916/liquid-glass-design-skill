@@ -18,3 +18,14 @@ export {
   useGlassPopup,
   type GlassPopup,
 } from './glass-popup'
+export {
+  GlassSegmentedControl,
+  type GlassSegmentedControlProps,
+  type GlassSegmentedOption,
+} from './glass-segmented-control'
+export {
+  CRYSTAL_BUTTON_OPTICS,
+  CRYSTAL_CARD_OPTICS,
+  CRYSTAL_PILL_OPTICS,
+  CRYSTAL_TRACK_OPTICS,
+} from './presets'

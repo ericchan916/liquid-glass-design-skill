@@ -39,23 +39,50 @@ git clone https://github.com/ericchan916/liquid-glass-design-skill.git ~/.agents
 
 ### 方式 2：在你的 React 项目中使用内置 WebGL2 核心组件
 
-仓库内 [components/liquid-glass/](./components/liquid-glass/) 目录仅依赖 `react`，可直接复制到项目中使用：
+仓库内 [components/liquid-glass/](./components/liquid-glass/) 目录仅依赖 `react`，内置 `CRYSTAL_*_OPTICS` 光学预设与 `<GlassSegmentedControl />`，开箱即现通透折光与弹簧液态滑动，不会再出现「奶白色半透明塑料片」：
 
 ```tsx
-import { GlassCard, GlassLayer, GlassLens } from './components/liquid-glass'
+import {
+  GlassLayer,
+  GlassSegmentedControl,
+  CRYSTAL_BUTTON_OPTICS,
+  CRYSTAL_CARD_OPTICS,
+} from './components/liquid-glass'
 
-// 1. 稳重内容卡片（径向边缘折射）
-<GlassCard live tint={0.62} blur={3} className="p-6">
+// 1. 摄影/大图悬浮卡片（通透高折射 + 高光棱边，绝不奶白糊脸）
+<div data-glass-host="" className="relative rounded-2xl p-4 text-white">
+  <GlassLayer
+    material="clear"
+    backdrop=".scene"
+    except=".scene-controls"
+    live
+    tint={0.18}
+    blur={0.8}
+    swell
+    optics={CRYSTAL_CARD_OPTICS}
+  />
   ...
-</GlassCard>
+</div>
 
-// 2. 液滴融合按钮（apart -> merged）
+// 2. 永久通透液态玻璃分段切换条（滑块弹簧拉伸 + 全程物理折射）
+<GlassSegmentedControl
+  ariaLabel="场景切换"
+  backdrop=".scene"
+  except=".scene-controls"
+  live
+  value={tab}
+  onChange={setTab}
+  options={[
+    { value: 'lake', label: 'Lake' },
+    { value: 'ridge', label: 'Ridge' },
+    { value: 'forest', label: 'Forest' },
+  ]}
+/>
+
+// 3. 悬停鼓起物理折射按钮 / 液滴融合按钮
 <button data-glass-host="" className="relative inline-flex h-12 items-center rounded-full pl-6 pr-10">
-  <GlassLayer material="clear" live droplet={merging ? 'merged' : 'apart'} />
+  <GlassLayer material="clear" backdrop=".scene" live optics={CRYSTAL_BUTTON_OPTICS} tint={0.12} blur={0.2} />
   <span>确认发布</span>
-  <span data-glass-drop="" className="absolute top-0 right-0 flex size-12 items-center justify-center">
-    →
-  </span>
 </button>
 ```
 
@@ -74,6 +101,8 @@ liquid-glass-design-skill/
 │   └── liquid-glass/                 # 零第三方依赖 MIT WebGL2 核心组件源码
 │       ├── engine.ts                 # 共享 WebGL2 着色器与弹簧物理引擎
 │       ├── dom-snapshot.ts           # DOM 像素快照采样器
+│       ├── presets.ts                # CRYSTAL_*_OPTICS 通透高折射光学预设（防奶白/防暗浊）
+│       ├── glass-segmented-control.tsx # 永久通透弹簧滑块胶囊组件（带液态拉伸）
 │       ├── glass-layer.tsx           # 通用液态玻璃层（悬停膨胀 & droplet 液滴融合）
 │       ├── glass-card.tsx            # radial 径向弯折卡片容器
 │       ├── glass-lens.tsx            # 分段开关滑动放大镜
