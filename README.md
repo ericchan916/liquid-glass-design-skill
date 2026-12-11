@@ -1,8 +1,40 @@
 # Liquid Glass Design Skill（液态物理玻璃设计规范 + WebGL2 引擎源码）
 
-告别「紫蓝霓虹渐变 + 灰蒙蒙 `backdrop-filter`」的廉价 AI 网页味。
+告别「紫蓝霓虹渐变 + 灰蒙蒙 `backdrop-filter` / 奶白塑料片」的廉价 AI 网页味。
 
-这个开源仓库是一个可直接安装到 **Antigravity / Claude Code / Codex / Cursor** 的设计系统 Skill，同时附带一套**零额外依赖的 WebGL2 物理液态玻璃核心组件源码**（React + Tailwind v4），让 AI 一次性写出具备真实边缘光学折射、水滴弹性融合、明暗不对称审美与布局克制的高级界面。
+![Hero Crystal Liquid Glass Demo](./assets/hero-photo-demo.gif)
+
+> **真实摄影叠加效果（高清 MP4 原片：[hero-photo-demo.mp4](./assets/hero-photo-demo.mp4)）** —— `GlassSegmentedControl` 永久通透弹簧滑块、`TERRAIN` 透明棱边折射卡片与 `← / →` 物理折光圆钮均由单共享 WebGL2 着色器实时绘制。
+
+这个开源仓库是一个可直接安装到 **Antigravity / Claude Code / Codex / Cursor** 的设计系统 Skill，同时附带一套**零额外依赖的 WebGL2 物理液态玻璃核心组件源码**（React + Tailwind / 原生 CSS 通用），让 AI 一次性写出具备真实边缘光学折射、水滴弹性融合、明暗不对称审美与布局克制的高级界面。
+
+---
+
+## 核心交互动效演示（真实 WebGL2 渲染）
+
+![WebGL2 Interactive Components Demo](./assets/components-webgl2-demo.gif)
+
+*高清 MP4 演示原片：[components-webgl2-demo.mp4](./assets/components-webgl2-demo.mp4)（包含悬停水滴膨胀 `GlassButton`、GLSL SDF 液滴平滑熔融 `GlassActionButton`、弹簧拉伸滑块 `GlassSegmentedControl` 与液态颈部下拉菜单 `GlassPopup`）*
+
+---
+
+## 案例截图：摄影通透折射 & 明暗不对称美学
+
+| 摄影叠加 · 亮色模式（通透折射零奶白） | 摄影叠加 · 暗色模式（0.95px 极细高光白边） |
+| :---: | :---: |
+| ![Hero Light Mode](./assets/hero-light.png) | ![Hero Dark Mode](./assets/hero-dark.png) |
+
+| 文档级卡片 · 暗色厚玻璃（1.5× 色彩增艳） | 文档级卡片 · 亮色雾面（去黑框双层柔影） |
+| :---: | :---: |
+| ![Dark Cards Stage](./assets/cards-stage-dark.png) | ![Light Cards Stage](./assets/cards-stage-light.png) |
+
+---
+
+## 一句话喂给你的 AI Agent（最省心用法）
+
+不用记命令行路径，直接把下面这段话发给 **Claude Code / Cursor / Antigravity / Codex** 即可：
+
+> 帮我学习并安装这个开源设计 Skill：`https://github.com/ericchan916/liquid-glass-design-skill`。先完整阅读里面的 `SKILL.md` 和 `references/`，严格遵守摄影场景使用 `CRYSTAL_*_OPTICS` 与 `GlassSegmentedControl` 防奶白规范；需要真实液态玻璃特效时，直接复用仓库 `components/liquid-glass/` 里的零依赖 WebGL2 组件。以后我让你写网页或界面时，默认按这套规范来写。
 
 ---
 
@@ -10,11 +42,10 @@
 
 1. **真实物理折射，不做假半透明糊框**
    - 单一共享 WebGL2 上下文 + `dom-snapshot` 采样背景像素，沿玻璃边缘按径向/贝塞尔曲线真实弯折光线，静止时 **0% GPU 占用**。
-2. **明确交互动词，一组件一手感**
-   - `GlassButton`（悬停鼓起膨胀）、`GlassLayer droplet="apart" | "merged"`（液滴分离与 SDF 平滑熔融）、`GlassLens`（滑动放大镜标签）、`GlassPopup`（下拉框液态颈部拉伸与弹开）、`GlassCard`（稳重内容卡片）。
-3. **明暗不对称审美**
-   - **亮色模式**：`85%` 白雾着染 + 去掉黑框 + 双层柔和投影悬浮。
-   - **暗色模式**：`62%` 深灰底座 + `1.5×` 透色增艳 + `0.95px` 极细高光白边与 `0.1px` 暗缘。
+2. **摄影叠加防奶白预设（`CRYSTAL_*_OPTICS`）**
+   - 自动锁定 `dark.tint`（`0.10–0.18`）并开启强 Bezel 折光、色散与边缘高光，彻底解决在深色/摄影大图上“糊成奶白块”或“发黑发浑”的问题。
+3. **明确交互动词，一组件一手感**
+   - `GlassButton`（悬停鼓起膨胀）、`GlassLayer droplet="apart" | "merged"`（液滴分离与 SDF 平滑熔融）、`GlassSegmentedControl`（永久通透弹簧滑块）、`GlassPopup`（下拉框液态颈部拉伸与弹开）、`GlassCard`（稳重内容卡片）。
 4. **整屏克制原则**
    - 仅小控件（按钮 / 滑块 / 浮窗）与特色卡片使用玻璃材质；侧边栏、大段正文与表单保持高对比纯净纯色。
 
